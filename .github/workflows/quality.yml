@@ -1,0 +1,45 @@
+name: Quality
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "11 1 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  coverage:
+    name: Coverage floor
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      # Floors sit a few points under the measured values; raise them as coverage grows.
+      - run: node --test --experimental-test-coverage --test-coverage-include="packages/**" --test-coverage-lines=90 --test-coverage-branches=75 --test-coverage-functions=90 tests/*.test.mjs
+
+  static:
+    name: Syntax and docs
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - name: Every script parses
+        run: git ls-files -z '*.mjs' '*.js' | xargs -0 -n1 node --check
+      # fixtures/ holds a deliberately broken manifest.
+      - name: Every JSON file parses
+        run: git ls-files -z '*.json' ':!fixtures' | xargs -0 -n1 node -e "JSON.parse(require('fs').readFileSync(process.argv[1],'utf8'))"
+      - name: Committed docs site matches its sources
+        run: npm run check:docs

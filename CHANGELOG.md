@@ -5,6 +5,7 @@
 - Rebuilt the documentation website: landing page, diagrams, charts, seven scenarios with real CLI output, light default with dark toggle, mobile layout.
 - Added How it works and FAQ pages.
 - HTML audit reports now always use the light theme.
+- Added CodeQL, security, quality and OpenSSF Scorecard workflows, Dependabot, CODEOWNERS and a pull request template. All actions are pinned to commit SHAs.
 
 ## 0.2.1 — 2026-11-16
 

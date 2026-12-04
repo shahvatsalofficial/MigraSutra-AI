@@ -8,4 +8,6 @@ Known limitations: SQL parsing is heuristic, not a dialect-complete SQL parser. 
 
 Please report vulnerabilities privately through GitHub Security Advisories on https://github.com/shahvatsalofficial/MigraSutra-AI/security/advisories/new. Do **not** post live tokens or exploit steps in public issues.
 
+Automated checks on this repository: CodeQL, dependency review, a zero-runtime-dependency check, workflow linting (actionlint, zizmor), a test coverage floor, OpenSSF Scorecard, Dependabot, and GitHub secret scanning with push protection. They reduce risk and do not prove the code is free of defects.
+
 Supported version: the latest 0.x release. This is a volunteer project with no response-time guarantee.

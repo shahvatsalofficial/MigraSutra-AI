@@ -3,6 +3,10 @@
 > **Upgrade with evidence. Rehearse before change. Recover with confidence.**
 
 [![CI](https://github.com/shahvatsalofficial/MigraSutra-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/shahvatsalofficial/MigraSutra-AI/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/shahvatsalofficial/MigraSutra-AI/actions/workflows/codeql.yml/badge.svg)](https://github.com/shahvatsalofficial/MigraSutra-AI/actions/workflows/codeql.yml)
+[![Security](https://github.com/shahvatsalofficial/MigraSutra-AI/actions/workflows/security.yml/badge.svg)](https://github.com/shahvatsalofficial/MigraSutra-AI/actions/workflows/security.yml)
+[![Quality](https://github.com/shahvatsalofficial/MigraSutra-AI/actions/workflows/quality.yml/badge.svg)](https://github.com/shahvatsalofficial/MigraSutra-AI/actions/workflows/quality.yml)
+[![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/shahvatsalofficial/MigraSutra-AI/badge)](https://scorecard.dev/viewer/?uri=github.com/shahvatsalofficial/MigraSutra-AI)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
 ![Node >=22](https://img.shields.io/badge/node-%3E%3D22-brightgreen)
 ![Dependencies: 0](https://img.shields.io/badge/runtime%20dependencies-0-success)
