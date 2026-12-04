@@ -201,7 +201,7 @@ export function createPlan(rootArg, scan, targetText) {
   const current= safeRead(root,'package.json');
   if(sha256(current)!==pkgSource.sha256) throw new Error('Scan is stale: package.json changed');
   let pkg;
-  try{pkg=JSON.parse(current)}catch{throw new Error('Invalid package.json for plan');}
+  try{pkg=JSON.parse(current);}catch{throw new Error('Invalid package.json for plan');}
   let prior=null, section='engines';
   if (target.kind==='npm') {
     section = ['dependencies','devDependencies','optionalDependencies','peerDependencies'].find(k=>pkg[k]&&Object.prototype.hasOwnProperty.call(pkg[k],target.name));

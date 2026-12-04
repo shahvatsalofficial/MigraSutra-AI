@@ -1,5 +1,14 @@
 version: 2
 updates:
+  # fixtures/ is deliberately outdated: it is the input the audit rules are tested against.
+  - package-ecosystem: pip
+    directory: /fixtures/risky-app
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: "*"
   - package-ecosystem: github-actions
     directory: /
     schedule:
