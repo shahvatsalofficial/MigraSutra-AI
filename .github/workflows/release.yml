@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: '24'
           registry-url: 'https://registry.npmjs.org'
-      - run: npm install -g npm@11
+          package-manager-cache: false
       - run: npm test
       - run: npm run check:docs
       # Uses npm Trusted Publishing (OIDC); no NPM_TOKEN secret is stored.

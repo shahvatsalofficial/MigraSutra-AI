@@ -1,15 +1,13 @@
 /** Localhost read-only evidence server. No remote binding. Apache-2.0. */
 import http from 'node:http';
-import fs from 'node:fs';
 import crypto from 'node:crypto';
+import {readCapped} from '../core/index.mjs';
 export function authorized(a,b){if(!a||!b)return false;const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&crypto.timingSafeEqual(x,y);}
 export async function startServer({reportPath,port=8787,token}){
   if(!token||token.length<16)throw new Error('Set MIGRASUTRA_SERVER_TOKEN (16+ chars)');
   if(!Number.isInteger(port)||port<1||port>65535)throw new Error('Invalid TCP port');
   if(!reportPath)throw new Error('A report path is required');
-  const reportStat=fs.statSync(reportPath);
-  if(!reportStat.isFile()||reportStat.size>2*1024*1024)throw new Error('Invalid report file');
-  const report=JSON.parse(fs.readFileSync(reportPath,'utf8'));
+  const report=JSON.parse(readCapped(reportPath,2*1024*1024,'Invalid report file'));
   const server=http.createServer((req,res)=>{
     res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
     if(req.method!=='GET'){res.writeHead(405);res.end('Method Not Allowed');return;}

@@ -19,7 +19,7 @@ const CLI = path.join(ROOT, 'packages/cli/index.mjs');
 const readJ = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const tests = readJ(path.join(OUT, 'evidence/test-results.json'));
 const risky = readJ(path.join(OUT, 'evidence/samples/audit-risky.json'));
-const slug = s => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const slug = s => s.toLowerCase().replace(/<[^>]*>?/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // ---------- real CLI runs for the scenarios ----------
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ms-docs-'));

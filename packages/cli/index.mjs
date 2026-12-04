@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
 import {fileURLToPath} from 'node:url';
-import {auditRepository,TOOL_VERSION,scanRepository,createPlan,rehearsePlan,releaseGate,compareScans,renderHtml,renderMarkdown} from '../core/index.mjs';
+import {readCapped,auditRepository,TOOL_VERSION,scanRepository,createPlan,rehearsePlan,releaseGate,compareScans,renderHtml,renderMarkdown} from '../core/index.mjs';
 import {startServer} from '../server/index.mjs';
 
 export const projectRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
@@ -28,7 +28,7 @@ export function installSkills(host,target,source=projectRoot){
   for(const name of names)fs.cpSync(path.join(sourceSkills,name),path.join(base,name),{recursive:true,errorOnExist:true,force:false});
   return {host,installed:names.length,relativePath:skillHostPaths[host],note:'Files copied; IDE-native discovery and execution must be validated independently'};
 }
-function readJson(p){const s=fs.statSync(p);if(s.size>2*1024*1024)throw new Error('Input too large');return JSON.parse(fs.readFileSync(p,'utf8'));}
+function readJson(p){return JSON.parse(readCapped(p,2*1024*1024,'Input too large'));}
 export function help(){return `MigraSutra AI — safe migration intelligence \n\nCommands:\n  doctor\n  scan     --root PATH --out FILE [--format json|md|html]\n  plan     --root PATH --scan FILE --target npm:pkg@1.2.3 --out FILE\n  plan     --root PATH --scan FILE --target node:22 --out FILE\n  rehearse --root PATH --plan FILE --out FILE\n  gate     --plan FILE --rehearsal FILE --out FILE [--evidence FILE]\n  compare  --before FILE --after FILE --out FILE\n  render   --input FILE --out FILE --format md|html\n  skills   --host claude|cursor|codex|gemini|copilot|generic --root PATH\n  serve    --report FILE --port 8787   (requires MIGRASUTRA_SERVER_TOKEN)\n\nStatic analysis and rehearsal do not execute project scripts or alter repository files.\n`;}
 function save(p,obj,format='json'){
   if(!p)throw new Error('--out is required');

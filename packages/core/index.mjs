@@ -35,9 +35,16 @@ export function safeRead(root, relative, maxBytes = 1024 * 1024) {
     cur = path.join(cur, part);
     if (fs.lstatSync(cur).isSymbolicLink()) throw new Error('Refusing symbolic link');
   }
-  const stat = fs.statSync(p);
-  if (!stat.isFile() || stat.size > maxBytes) throw new Error('Unsupported or oversized file');
-  return fs.readFileSync(p, 'utf8');
+  return readCapped(p, maxBytes, 'Unsupported or oversized file');
+}
+/** Checks and reads through one descriptor, so the file cannot be swapped between the two. */
+export function readCapped(p, maxBytes, message) {
+  const fd = fs.openSync(p, fs.constants.O_RDONLY | (fs.constants.O_NONBLOCK ?? 0)); // non-blocking: a FIFO must not hang the scan
+  try {
+    const stat = fs.fstatSync(fd);
+    if (!stat.isFile() || stat.size > maxBytes) throw new Error(message);
+    return fs.readFileSync(fd, 'utf8');
+  } finally { fs.closeSync(fd); }
 }
 function safeFiles(root) {
   const files = [];
@@ -72,12 +79,6 @@ function safeFiles(root) {
 }
 function issue(code, severity, file, line, description, fileHash, details = {}) {
   return { id: evidenceId(code, file, line, details.subject ?? ''), code, severity, file, line, description, evidence: { type: 'static', sourceHash: fileHash, verifiedBy: 'deterministic-rule', execution: 'not-run' }, ...details };
-}
-function sqlStatements(text) {
-  // Best-effort line-aware static detector; not a dialect-complete SQL parser.
-  const commentsRemoved = text.replace(/\/\*[\s\S]*?\*\//g, m => m.replace(/[^\n]/g, ' ')).replace(/--[^\n]*/g, '');
-  const stringsRemoved = commentsRemoved.replace(/'(?:''|[^'])*'/g, m => m.replace(/[^\n]/g, ' '));
-  return stringsRemoved.split(';').map(s => s.trim()).filter(Boolean);
 }
 function scanSql(text, file, hash) {
   const results = [];
