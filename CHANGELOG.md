@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Raised the `requests` pin in the risky fixture to 2.33.0 so the repository carries no known-vulnerable version.
 - Rebuilt the documentation website: landing page, diagrams, charts, seven scenarios with real CLI output, light default with dark toggle, mobile layout.
 - Added How it works and FAQ pages.
 - HTML audit reports now always use the light theme.

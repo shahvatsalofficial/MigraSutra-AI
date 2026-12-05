@@ -6,12 +6,12 @@
   "pass": 97,
   "fail": 0,
   "skipped": 3,
-  "durationMs": 18001,
+  "durationMs": 16284,
   "environment": {
     "node": "v24.15.0",
     "platform": "win32",
     "arch": "x64",
-    "commit": "7971ecd"
+    "commit": "bfc618a"
   },
   "skippedReason": "Symlink tests skip when the host forbids symlink creation (Windows without Developer Mode); they run on Linux and macOS CI.",
   "cases": [
