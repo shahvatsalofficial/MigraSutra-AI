@@ -1,10 +1,10 @@
 {
   "schema": "migrasutra.audit/v1",
   "toolVersion": "0.2.1",
-  "createdAt": "2026-11-25T19:31:51.320Z",
+  "createdAt": "2026-12-05T03:46:20.773Z",
   "scan": {
     "schema": "migrasutra.scan/v1",
-    "createdAt": "2026-11-25T19:31:51.320Z",
+    "createdAt": "2026-12-05T03:46:20.772Z",
     "mode": "offline-static-read-only",
     "scope": {
       "root": ".",
@@ -29,7 +29,7 @@
       },
       {
         "path": "requirements.txt",
-        "sha256": "cecfc7f249eb94f332922e168da67c908b0afd3235c53fa2bdfafe233d1af47d",
+        "sha256": "f2861d351d7677b2b80da8bd3d2d6fb5e954a76d1bb81940cd6c26e03167ed64",
         "bytes": 23
       }
     ],
@@ -176,7 +176,7 @@
         "description": "Python dependency is not pinned to an exact version by the basic static rule",
         "evidence": {
           "type": "static",
-          "sourceHash": "cecfc7f249eb94f332922e168da67c908b0afd3235c53fa2bdfafe233d1af47d",
+          "sourceHash": "f2861d351d7677b2b80da8bd3d2d6fb5e954a76d1bb81940cd6c26e03167ed64",
           "verifiedBy": "deterministic-rule",
           "execution": "not-run"
         }
@@ -197,7 +197,7 @@
   "plan": {
     "schema": "migrasutra.plan/v1",
     "planId": "MS-47f7577283dc",
-    "createdAt": "2026-11-25T19:31:51.321Z",
+    "createdAt": "2026-12-05T03:46:20.774Z",
     "mode": "proposal-only",
     "target": {
       "kind": "node-engine",
@@ -254,7 +254,7 @@
   },
   "rehearsal": {
     "schema": "migrasutra.rehearsal/v1",
-    "createdAt": "2026-11-25T19:31:51.361Z",
+    "createdAt": "2026-12-05T03:46:20.781Z",
     "planId": "MS-47f7577283dc",
     "kind": "isolated-static-manifest-rehearsal",
     "result": "STATIC_CHANGE_VERIFIED",
@@ -288,7 +288,7 @@
   },
   "gate": {
     "schema": "migrasutra.gate/v1",
-    "createdAt": "2026-11-25T19:31:51.362Z",
+    "createdAt": "2026-12-05T03:46:20.781Z",
     "planId": "MS-47f7577283dc",
     "decision": "NO_GO",
     "observed": {

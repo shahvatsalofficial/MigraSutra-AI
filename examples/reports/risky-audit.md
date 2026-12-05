@@ -1,6 +1,6 @@
 # MigraSutra — migrasutra.scan/v1
 
-Generated: 2026-11-25T19:31:51.242Z
+Generated: 2026-12-05T03:46:20.748Z
 
 **Mode:** static only · no migration scripts executed
 

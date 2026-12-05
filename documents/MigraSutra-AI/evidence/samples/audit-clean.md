@@ -1,6 +1,6 @@
 # MigraSutra Audit Report
 
-Generated: 2026-11-25T19:31:51.380Z · tool 0.2.1 · mode: offline, static, read-only
+Generated: 2026-12-05T03:46:20.788Z · tool 0.2.1 · mode: offline, static, read-only
 
 ## Verdict: `REVIEW_REQUIRED`
 

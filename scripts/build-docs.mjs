@@ -19,7 +19,9 @@ const CLI = path.join(ROOT, 'packages/cli/index.mjs');
 const readJ = f => JSON.parse(fs.readFileSync(f, 'utf8'));
 const tests = readJ(path.join(OUT, 'evidence/test-results.json'));
 const risky = readJ(path.join(OUT, 'evidence/samples/audit-risky.json'));
-const slug = s => s.toLowerCase().replace(/<[^>]+>/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+// Repeats until stable: one pass can leave a new tag behind in input such as "<<a>b>".
+const stripTags = s => { let prev; do { prev = s; s = s.replace(/<[^<>]*>/g, ''); } while (s !== prev); return s; };
+const slug = s => stripTags(s.toLowerCase()).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 // ---------- real CLI runs for the scenarios ----------
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ms-docs-'));
@@ -45,7 +47,7 @@ const SCN = {};
 SCN.s1 = auditTerm(project('s1', { 'db/migrations/014_cleanup.sql': 'ALTER TABLE orders DROP COLUMN legacy_status;\nDROP TABLE old_carts;\n' }));
 SCN.s2 = auditTerm(project('s2', { 'migrations/022_add_region.sql': 'ALTER TABLE customers ADD COLUMN region text NOT NULL;\nCREATE INDEX idx_region ON customers(region);\nALTER TABLE customers RENAME COLUMN mail TO email;\n' }));
 SCN.s3 = auditTerm(project('s3', { 'package.json': pkg({ express: '4.21.2' }), 'package-lock.json': lock }), ['--target', 'npm:express@5.0.0']);
-SCN.s4 = auditTerm(project('s4', { Dockerfile: 'FROM python\nCOPY . .\n', 'requirements.txt': 'flask>=2\nrequests==2.32.3\n', 'package.json': pkg({ leftpad: 'latest' }) }));
+SCN.s4 = auditTerm(project('s4', { Dockerfile: 'FROM python\nCOPY . .\n', 'requirements.txt': 'flask>=2\nrequests==2.33.0\n', 'package.json': pkg({ leftpad: 'latest' }) }));
 {
   const d = project('s5', { 'package.json': pkg({ express: '4.21.2' }), 'package-lock.json': lock });
   run(d, 'scan', '--root', '.', '--out', 'scan.json');
