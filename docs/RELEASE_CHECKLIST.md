@@ -11,3 +11,5 @@
 - [ ] Changelog, roadmap, badges, sample reports and issue templates finalized
 - [ ] Sample rollback exercise honestly labeled static vs tested
 - [ ] No claim of guaranteed production safety or certified migration support
+
+Track work in JIRA project `OSC` only. Comment the `OSC` issue after merge or release. Transition to Done only when acceptance is true. Do not use ClickUp.

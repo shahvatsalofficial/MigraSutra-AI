@@ -12,3 +12,13 @@
 10. Keep tests and source evidence local. Redact tokens, PII and raw secret-bearing content from reports.
 11. Do not claim migrations are reversible without a tested recovery path; destructive database changes require restore evidence.
 12. Preserve creator attribution: Vatsal Shah. Respect third-party licensing and contributor credits.
+
+
+## Work tracker and review
+
+- Track work in JIRA project `OSC` only (`https://vatsalshahofficial.atlassian.net`). Do not create, comment, or transition ClickUp tasks. Old ClickUp IDs in history stay as history. Do not paste `steering/` into JIRA.
+- OpenSSF Gold needs a second unrelated contributor and two-person review. On every pull request, request review from `vatsalshah-ai` and `vatsalshah12`. Do not claim OpenSSF Gold. Requesting those two accounts does not by itself prove a second unrelated contributor.
+
+## Terminal timeout
+
+Every terminal command must finish within 1-2 minutes. Split longer work. Stop a hung command at 2 minutes.
